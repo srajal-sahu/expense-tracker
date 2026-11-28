@@ -16,15 +16,17 @@ const connectDB = async () => {
     }
 
     const conn = await mongoose.connect(process.env.MONGO_URI, {
-      serverSelectionTimeoutMS: 10000,
+      serverSelectionTimeoutMS: 15000, // 15s timeout for Atlas free tier cold starts
     });
     console.log(`✅ [MongoDB] Connected successfully: ${conn.connection.host}`);
+    return conn;
   } catch (error) {
     console.error(`\n❌ [MongoDB Connection Error]: ${error.message}`);
     if (error.message.includes('ECONNREFUSED')) {
       console.error('👉 If this is a querySrv error, Google DNS fallback is already in place.');
       console.error('👉 Ensure your IP is whitelisted in MongoDB Atlas (Network Access -> 0.0.0.0/0).');
     }
+    throw error;
   }
 };
 
