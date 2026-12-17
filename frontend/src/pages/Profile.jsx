@@ -2,10 +2,7 @@
 import { useAuth } from '../context/AuthContext';
 import {
   User,
-  Mail,
   Lock,
-  Coins,
-  ShieldCheck,
   CheckCircle2,
   AlertCircle,
   Loader2,
@@ -13,7 +10,7 @@ import {
 } from 'lucide-react';
 
 const Profile = () => {
-  const { user, currency, updateProfile } = useAuth();
+  const { user, updateProfile } = useAuth();
 
   const [name, setName] = useState(user?.name || '');
   const [selectedCurrency, setSelectedCurrency] = useState(user?.currency || '₹');

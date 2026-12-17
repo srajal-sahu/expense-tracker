@@ -20,6 +20,16 @@ const TransactionModal = ({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
+  const resetForm = () => {
+    setTitle('');
+    setAmount('');
+    setType('expense');
+    setCategory('');
+    setDate(new Date().toISOString().split('T')[0]);
+    setNote('');
+    setError('');
+  };
+
   // Populate fields if editing
   useEffect(() => {
     if (transactionToEdit) {
@@ -46,16 +56,6 @@ const TransactionModal = ({
       setCategory(filteredCategories[0].name);
     }
   }, [type, filteredCategories, category, transactionToEdit]);
-
-  const resetForm = () => {
-    setTitle('');
-    setAmount('');
-    setType('expense');
-    setCategory('');
-    setDate(new Date().toISOString().split('T')[0]);
-    setNote('');
-    setError('');
-  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();

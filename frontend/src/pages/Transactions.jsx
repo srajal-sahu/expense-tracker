@@ -7,14 +7,12 @@ import {
   PlusCircle,
   Download,
   Search,
-  Filter,
   ArrowUpDown,
   Edit2,
   Trash2,
   ChevronLeft,
   ChevronRight,
   Loader2,
-  Calendar,
 } from 'lucide-react';
 
 const Transactions = ({ onOpenTransactionModal, onEditTransaction }) => {

@@ -1,7 +1,6 @@
 ﻿import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { statsService } from '../services/statsService';
-import { transactionService } from '../services/transactionService';
 import StatCard from '../components/StatCard';
 import EmptyState from '../components/EmptyState';
 import {
